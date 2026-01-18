@@ -246,7 +246,7 @@ Return a JSON object with this exact structure:
        response = self.cached_model.generate_content(prompt)
        return {
           "status" : "success"
-          ,"result" : self._parse_json_response(response)
+          ,"result" : self._parse_json_response(response.text).get("result")
        }
     except Exception as e:
        print(f"요약 생성 중 오류 발생: {e}")

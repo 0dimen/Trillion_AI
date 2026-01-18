@@ -19,7 +19,7 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
-app.include_router(summary_router, prefix="/api/chat", tags=["Chat"])
+app.include_router(summary_router, prefix="/api/summary", tags=["Summary"])
 app.include_router(dict_router, prefix="/api/dictionary", tags=["Dictionary"])
 
 @app.get("/")

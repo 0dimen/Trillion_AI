@@ -13,17 +13,18 @@ class ChatData(BaseModel):
   chat: str = Field(..., description="상담 내용")
   date: datetime = Field(..., description="상담 날짜")
 
-@router.post("/summary")
+@router.post("")
 def summarize_chat(chat_data: ChatData):
   try:
     prompt = f'''*summary/date:{chat_data.date.strftime("%Y-%m-%d")}/chat:{chat_data.chat}'''
-    response = gemini_service.summarize(prompt).get("result")
+    response = gemini_service.summarize(prompt)
+    print(response)
 
-    if response["status"] == "success":
+    if response.get("status") == "success":
       result = response.get("result")
       
       if result:
-        return BaseResponse[SummaryResponse](
+        return BaseResponse[CounselData](
           statusCode=200,
           message="요약 생성 완료",
           data=CounselData(**result)
