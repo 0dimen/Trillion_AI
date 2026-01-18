@@ -5,7 +5,7 @@ from models import WordResult, ErrorData, BaseResponse
 
 router = APIRouter()
 
-@router.get("/dictionary/{word}")
+@router.get("/{word}")
 def find_word(word: str):
     response = gemini_service.find_meaning(word)
     print(response)
