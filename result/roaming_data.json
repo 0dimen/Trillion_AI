@@ -1,0 +1,244 @@
+[
+    {
+        "sub_category": "🎁프로모션🎁 로밍패스 누구나 2배",
+        "plans": [
+            {
+                "plan_name": "로밍패스 4GB",
+                "price": "29000",
+                "duration": "여행일정에 따라 최대 30일 이용",
+                "data_limit": "4GB",
+                "voice": "수신 무료, 발신 119원/1분",
+                "countries": "83개국",
+                "detail_url": "https://www.lguplus.com/plan/roaming/term/LRZ1001827"
+            },
+            {
+                "plan_name": "프로모션_로밍패스 17GB",
+                "price": "44000",
+                "duration": "여행일정에 따라 최대 30일 이용",
+                "data_limit": "17GB",
+                "voice": "수신 무료, 발신 119원/1분",
+                "countries": "83개국",
+                "detail_url": "https://www.lguplus.com/plan/roaming/term/LRZ1005474"
+            },
+            {
+                "plan_name": "프로모션_로밍패스 27GB",
+                "price": "59000",
+                "duration": "여행일정에 따라 최대 30일 이용",
+                "data_limit": "27GB",
+                "voice": "수신 무료, 발신 119원/1분",
+                "countries": "83개국",
+                "detail_url": "https://www.lguplus.com/plan/roaming/term/LRZ1005493"
+            },
+            {
+                "plan_name": "프로모션_로밍패스 51GB",
+                "price": "79000",
+                "duration": "여행일정에 따라 최대 30일 이용",
+                "data_limit": "51GB",
+                "voice": "수신 무료, 발신 119원/1분",
+                "countries": "83개국",
+                "detail_url": "https://www.lguplus.com/plan/roaming/term/LRZ1005494"
+            }
+        ]
+    },
+    {
+        "sub_category": "아시아 로밍패스",
+        "plans": [
+            {
+                "plan_name": "아시아 로밍패스 6GB",
+                "price": "39000",
+                "duration": "여행일정에 따라 최대 30일 이용",
+                "data_limit": "6GB",
+                "voice": "수신 무료, 발신 119원/1분",
+                "countries": "일본,중국,베트남,대만,홍콩,마카오",
+                "detail_url": "https://www.lguplus.com/plan/roaming/term/LRZ1002964"
+            },
+            {
+                "plan_name": "아시아 로밍패스 7GB",
+                "price": "39000",
+                "duration": "여행일정에 따라 최대 30일 이용",
+                "data_limit": "7GB",
+                "voice": "수신 무료, 발신 119원/1분",
+                "countries": "일본,중국,베트남,대만,홍콩,마카오",
+                "detail_url": "https://www.lguplus.com/plan/roaming/term/LRZ1002982"
+            }
+        ]
+    },
+    {
+        "sub_category": "로밍패스 나눠쓰기",
+        "plans": [
+            {
+                "plan_name": "로밍패스 나눠쓰기",
+                "price": "3000",
+                "duration": "대표회선의 이용기간과 동일",
+                "data_limit": "대표자로부터 공유/선물 받은 데이터",
+                "voice": "수신 무제한, 발신 119원/1분",
+                "countries": "83개국",
+                "detail_url": "https://www.lguplus.com/plan/roaming/term/LRZ100"
+            }
+        ]
+    },
+    {
+        "sub_category": "제로 프리미엄",
+        "plans": [
+            {
+                "plan_name": "제로 프리미엄",
+                "price": "13200",
+                "duration": "원하는 시간부터 24시간",
+                "data_limit": "무제한(속도제한)",
+                "voice": "무제한",
+                "countries": "83개국",
+                "detail_url": "https://www.lguplus.com/plan/roaming/term/LRZ0003094"
+            },
+            {
+                "plan_name": "제로 프리미엄(일반형)",
+                "price": "13200",
+                "duration": "현지 수도 밤 12시까지 1일",
+                "data_limit": "무제한(속도제한)",
+                "voice": "무제한",
+                "countries": "83개국",
+                "detail_url": "https://www.lguplus.com/plan/roaming/gnr/LRZ0003095"
+            }
+        ]
+    },
+    {
+        "sub_category": "하루 데이터 로밍",
+        "plans": [
+            {
+                "plan_name": "하루 데이터 로밍(기간형)",
+                "price": "11000",
+                "duration": "원하는 시간부터 24시간",
+                "data_limit": "300MB +다쓰면 최대 200Kbps",
+                "voice": "종량과금",
+                "countries": "171개국",
+                "detail_url": "https://www.lguplus.com/plan/roaming/term/LRZ0002680"
+            },
+            {
+                "plan_name": "하루 데이터 로밍 플러스(기간형)",
+                "price": "13200",
+                "duration": "원하는 시간부터 24시간",
+                "data_limit": "500MB +다쓰면 최대 200Kbps",
+                "voice": "종량과금",
+                "countries": "171개국",
+                "detail_url": "https://www.lguplus.com/plan/roaming/term/LRZ0000654"
+            },
+            {
+                "plan_name": "12시간 하루 데이터로밍",
+                "price": "6600",
+                "duration": "12시간",
+                "data_limit": "100MB +다쓰면 최대 200Kbps",
+                "voice": "종량과금",
+                "countries": "171개국",
+                "detail_url": "https://www.lguplus.com/plan/roaming/term/LRZ0000954"
+            }
+        ]
+    },
+    {
+        "sub_category": "로밍패스 (공항/고객센터 가입 전용)",
+        "plans": [
+            {
+                "plan_name": "로밍패스 3GB",
+                "price": "29000",
+                "duration": "여행일정에 따라 최대 30일 이용",
+                "data_limit": "3GB",
+                "voice": "받는 전화:무료, 거는 전화:1.98원/초",
+                "countries": "83개국",
+                "detail_url": "https://www.lguplus.com/plan/roaming/term/LRZ1001703"
+            },
+            {
+                "plan_name": "로밍패스 8GB",
+                "price": "44000",
+                "duration": "여행일정에 따라 최대 30일 이용",
+                "data_limit": "8GB",
+                "voice": "받는 전화:무료, 거는 전화:1.98원/초",
+                "countries": "83개국",
+                "detail_url": "https://www.lguplus.com/plan/roaming/term/LRZ1001821"
+            },
+            {
+                "plan_name": "로밍패스 13GB",
+                "price": "59000",
+                "duration": "여행일정에 따라 최대 30일 이용",
+                "data_limit": "13GB",
+                "voice": "받는 전화:무료, 거는 전화:1.98원/초",
+                "countries": "83개국",
+                "detail_url": "https://www.lguplus.com/plan/roaming/term/LRZ1001825"
+            },
+            {
+                "plan_name": "로밍패스 25GB",
+                "price": "79000",
+                "duration": "여행일정에 따라 최대 30일 이용",
+                "data_limit": "25GB",
+                "voice": "받는 전화:무료, 거는 전화:1.98원/초",
+                "countries": "83개국",
+                "detail_url": "https://www.lguplus.com/plan/roaming/term/LRZ1001823"
+            },
+            {
+                "plan_name": "로밍패스2배 16GB",
+                "price": "44000",
+                "duration": "여행일정에 따라 최대 30일 이용",
+                "data_limit": "16GB",
+                "voice": "받는 전화:무료, 거는 전화:1.98원/초",
+                "countries": "83개국",
+                "detail_url": "https://www.lguplus.com/plan/roaming/term/LRZ1001838"
+            },
+            {
+                "plan_name": "로밍패스2배 26GB",
+                "price": "59000",
+                "duration": "여행일정에 따라 최대 30일 이용",
+                "data_limit": "26GB",
+                "voice": "받는 전화:무료, 거는 전화:1.98원/초",
+                "countries": "83개국",
+                "detail_url": "https://www.lguplus.com/plan/roaming/term/LRZ1001836"
+            },
+            {
+                "plan_name": "로밍패스2배 50GB",
+                "price": "79000",
+                "duration": "여행일정에 따라 최대 30일 이용",
+                "data_limit": "50GB",
+                "voice": "받는 전화:무료, 거는 전화:1.98원/초",
+                "countries": "83개국",
+                "detail_url": "https://www.lguplus.com/plan/roaming/term/LRZ1001841"
+            },
+            {
+                "plan_name": "프로모션_로밍패스 16GB",
+                "price": "44000",
+                "duration": "여행일정에 따라 최대 30일 이용",
+                "data_limit": "8GB",
+                "voice": "받는 전화:무료, 거는 전화:1.98원/초",
+                "countries": "83개국",
+                "detail_url": "https://www.lguplus.com/plan/roaming/term/LRZ1005473"
+            },
+            {
+                "plan_name": "프로모션_로밍패스 26GB",
+                "price": "59000",
+                "duration": "여행일정에 따라 최대 30일 이용",
+                "data_limit": "13GB",
+                "voice": "받는 전화:무료, 거는 전화:1.98원/초",
+                "countries": "83개국",
+                "detail_url": "https://www.lguplus.com/plan/roaming/term/LRZ1005491"
+            },
+            {
+                "plan_name": "프로모션_로밍패스 50GB",
+                "price": "79000",
+                "duration": "여행일정에 따라 최대 30일 이용",
+                "data_limit": "50GB",
+                "voice": "받는 전화:무료, 거는 전화:1.98원/초",
+                "countries": "83개국",
+                "detail_url": "https://www.lguplus.com/plan/roaming/term/LRZ1005492"
+            }
+        ]
+    },
+    {
+        "sub_category": "데이터 로밍 1GB",
+        "plans": [
+            {
+                "plan_name": "데이터 로밍 1GB",
+                "price": "9900",
+                "duration": "3일",
+                "data_limit": "1GB 제공",
+                "voice": "미제공",
+                "countries": "83개국",
+                "detail_url": "https://www.lguplus.com/plan/roaming/term/LRZ0003131"
+            }
+        ]
+    }
+]
