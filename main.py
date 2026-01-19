@@ -22,10 +22,6 @@ app.add_middleware(
 app.include_router(summary_router, prefix="/api/summary", tags=["Summary"])
 app.include_router(dict_router, prefix="/api/dictionary", tags=["Dictionary"])
 
-@app.get("/")
-async def root():
-    return {"message": "Trillion AI API"}
-
 if __name__ == "__main__":
     import uvicorn
     uvicorn.run(app, host="0.0.0.0", port=8000, reload=True)
