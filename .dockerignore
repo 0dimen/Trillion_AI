@@ -1,0 +1,32 @@
+# .dockerignore
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+
+# 가상환경 (Docker 이미지에 포함 불필요)
+.venv/
+venv/
+env/
+
+# 환경 변수
+.env
+
+# IDE
+.vscode/
+.idea/
+*.swp
+
+# Git
+.git/
+.gitignore
+
+
+# 라이센스, 문서
+LICENSE
+README.md
+
+eduData.json
