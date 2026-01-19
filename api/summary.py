@@ -1,24 +1,27 @@
-
-from datetime import datetime
 from fastapi import APIRouter
 from pydantic import BaseModel, Field
-from models import SummaryResponse,CounselData, ErrorData
+from models import CounselData, ErrorData
 from models.base import BaseResponse
+
 
 from services.gemini_service import gemini_service
 
 router = APIRouter()
 
 class ChatData(BaseModel):
+  date: str = Field(..., description="상담 날짜")
   chat: str = Field(..., description="상담 내용")
-  date: datetime = Field(..., description="상담 날짜")
+
 
 @router.post("")
 def summarize_chat(chat_data: ChatData):
+  
+  print(f"요청 받은 상담 데이터: {chat_data}")
   try:
-    prompt = f'''*summary/date:{chat_data.date.strftime("%Y-%m-%d")}/chat:{chat_data.chat}'''
+    prompt = f'''*summary/date:{chat_data.date}/chat:{chat_data.chat}'''
     response = gemini_service.summarize(prompt)
     print(response)
+    print("요청 받은 데이터")
 
     if response.get("status") == "success":
       result = response.get("result")

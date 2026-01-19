@@ -192,6 +192,7 @@ Return a JSON object with this exact structure:
 
   # 캐시 초기화
   def _initialize_cache(self):
+    print("캐시 초기화 중...")
     if self.cached_model:
         try : 
           self.cached_model.delete()
@@ -199,7 +200,7 @@ Return a JSON object with this exact structure:
           print(f"캐시 삭제 중 오류 발생: {e}")
           self._initialized = False
     context_text = self._load_knowledge()
-
+    self.cache_expires_at = datetime.datetime.now() + datetime.timedelta(minutes=60)
     # 캐시 생성
     self.cached_content = caching.CachedContent.create(
       model=self.model_name,
@@ -242,7 +243,7 @@ Return a JSON object with this exact structure:
     self._check_refresh_cache()
     
     try:
-       prompt = f'''*summary/chat:{chat_data}'''
+       prompt = f'''{chat_data}'''
        response = self.cached_model.generate_content(prompt)
        return {
           "status" : "success"
