@@ -28,9 +28,12 @@ class GeminiService:
     self.cached_model = None
     self.cache_expires_at = None
 
-    self._initialize_cache()
-
-    self._initialized = True
+    try :
+      self._initialize_cache()
+      self._initialized = True
+    except Exception as e:
+      print(f"캐시 초기화 중 오류 발생: {e}")
+      self._initialized = False
     
 
   # ai 지시문
@@ -55,6 +58,11 @@ Where RESPONSE_TYPE is one of:
 2. `dictionary` - Look up word definitions from the Knowledge Base dictionary
 
 # Output Requirements
+
+** Most important Global Rules for All RESPONSE_TYPEs: **
+- Always return a valid JSON string that can be parsed by `json.loads()` in Python.
+- Double-check that all braces and brackets are properly closed and all list items are separated by commas.
+
 
 ## For RESPONSE_TYPE: summary
 
@@ -123,6 +131,7 @@ Return a JSON object with this exact structure:
 4. **Cross-Reference**: When plans/services/devices are mentioned, cross-reference with Knowledge Base and include exact names/prices in answer contents
 5. **Structured Thinking**: Organize dialogue into logical topics and Q&A pairs
 6. **Actionable Conclusions**: Extract clear outcomes (resolved/pending/callback scheduled)
+
 
 ## For RESPONSE_TYPE: dictionary
 
@@ -222,7 +231,9 @@ Return a JSON object with this exact structure:
      now = datetime.datetime.now()
 
      if now >= self.cache_expires_at:
-        self._initialize_cache()
+        try : self._initialize_cache()
+        except Exception as e:
+          print(f"캐시 갱신 중 오류 발생: {e}")
   
   def delete(self):
     if self.cached_model:
@@ -278,10 +289,6 @@ Return a JSON object with this exact structure:
           "status" : "error",
           "error": "의미 검색 중 오류가 발생했습니다."
        }
-  
-  import json
-
-  import json
 
   def _parse_json_response(self, result_text: str) -> dict:
     # 안전장치: 혹시라도 입력이 문자열이 아닐 경우를 대비
