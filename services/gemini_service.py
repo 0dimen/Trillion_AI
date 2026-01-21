@@ -4,6 +4,7 @@ import json
 import os
 import datetime
 from dotenv import load_dotenv
+import re
 
 class GeminiService:
   # 싱글톤 패턴
@@ -62,7 +63,6 @@ Where RESPONSE_TYPE is one of:
 ** Most important Global Rules for All RESPONSE_TYPEs: **
 - Always return a valid JSON string that can be parsed by `json.loads()` in Python.
 - Double-check that all braces and brackets are properly closed and all list items are separated by commas.
-
 
 ## For RESPONSE_TYPE: summary
 
@@ -124,6 +124,19 @@ Return a JSON object with this exact structure:
 - `step`: Use for sequential instructions or ordered processes
 - `cards`: Use for items that benefit from card-style visual presentation (plans, products, features)
 
+- If there is term definition information relevant to the consultation in title or content, include word sections using the Knowledge Base dictionary.
+# Term Definition Formatting Rules
+1. **Reference Data**: Use the [Glossary List] provided in the context cache to identify difficult terms.
+2. **Syntax**: `{{Term::Definition}}` (Do NOT use quotes inside the definition).
+3. **One-Time Only Rule (Important)**: 
+   - Apply the definition syntax **ONLY to the very first occurrence** of a term in the entire summary.
+   - If the same term appears again, leave it as plain text. do NOT format it again.
+
+# Example
+- **Glossary**: {"Roaming": "Using mobile data abroad", "5G": "5th Generation Network"}
+- **Input**: "We recommend the Roaming plan."
+- **Output**: "We recommend the {{Roaming::Using mobile data abroad}} plan."
+
 **Critical Rules for summary:**
 1. **Korean Language**: All text content MUST be in Korean
 2. **Fact-Based Only**: Extract information strictly from the provided consultation text
@@ -167,9 +180,9 @@ Return a JSON object with this exact structure:
 
 **Summary Request:**
 ```
-*summary/date: 2026-01-01/chat:[상담사] 안녕하세요. 무엇을 도와드릴까요?
-[고객] 5G 요금제로 변경하고 싶습니다.
-[상담사] 5G 프리미어 에센셜 요금제를 추천드립니다. 월 85,000원입니다.
+*summary/date: 2026-01-01/chat:상담사: 안녕하세요. 무엇을 도와드릴까요?
+고객: 5G 요금제로 변경하고 싶습니다.
+상담사: 5G 프리미어 에센셜 요금제를 추천드립니다. 월 85,000원입니다.
 ```
 
 **Dictionary Request:**
@@ -291,22 +304,30 @@ Return a JSON object with this exact structure:
        }
 
   def _parse_json_response(self, result_text: str) -> dict:
-    # 안전장치: 혹시라도 입력이 문자열이 아닐 경우를 대비
+    # 1. 안전장치: 문자열 변환
     if not isinstance(result_text, str):
         result_text = str(result_text)
 
-    # 1. Markdown 코드 블록 제거
-    if "```json" in result_text:
-        result_text = result_text.split("```json")[1].split("```")[0].strip()
-    elif "```" in result_text:
-        result_text = result_text.split("```")[1].split("```")[0].strip()
+    # 2. 정규식으로 JSON 블록 추출 (가장 강력한 방법)
+    # ```json ... ``` 패턴 또는 그냥 {...} 패턴을 찾습니다.
+    # re.DOTALL: 줄바꿈이 포함된 내용도 찾음
+    match = re.search(r'```(?:json)?\s*(\{.*?\})\s*```', result_text, re.DOTALL)
     
-    # 2. JSON 파싱
+    if match:
+        json_str = match.group(1)
+    else:
+        # 마크다운 없이 그냥 JSON만 줬을 경우를 대비해 전체 텍스트에서 { ... } 탐색
+        match_raw = re.search(r'(\{.*\})', result_text, re.DOTALL)
+        json_str = match_raw.group(1) if match_raw else result_text
+
+    # 3. JSON 파싱
     try:
-        result_json = json.loads(result_text)
+        result_json = json.loads(json_str)
         return result_json
     except json.JSONDecodeError as e:
-        print(f"JSON 파싱 실패: {e}\n원본 텍스트: {result_text}")
-        raise e  # 또는 적절한 에러 처리를 위해 빈 dict 반환
+        print(f"JSON 파싱 실패: {e}")
+        # 디버깅용: 파싱하려던 텍스트 일부 출력
+        print(f"파싱 시도 텍스트(일부): {json_str[:200]}...") 
+        raise e
     
 gemini_service = GeminiService()
