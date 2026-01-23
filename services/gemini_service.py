@@ -40,10 +40,7 @@ class GeminiService:
   # ai 지시문
   def _get_instruction(self) -> str:
      return '''
-# Role
-You are an expert LG U+ consultation analysis assistant that processes queries and returns structured JSON responses.
-
-# Context (Knowledge Base)
+     # Context (Knowledge Base)
 You have access to a comprehensive **[Knowledge Base]** containing:
 - LG U+ terminology dictionary (word definitions, technical terms)
 - Mobile plans (names, prices, specifications)
@@ -57,6 +54,7 @@ All inputs follow this structure:
 Where RESPONSE_TYPE is one of:
 1. `summary` - Analyze and summarize consultation dialogue
 2. `dictionary` - Look up word definitions from the Knowledge Base dictionary
+3. `additional_question` - Provide answers based on consultation summary
 
 # Output Requirements
 
@@ -64,7 +62,11 @@ Where RESPONSE_TYPE is one of:
 - Always return a valid JSON string that can be parsed by `json.loads()` in Python.
 - Double-check that all braces and brackets are properly closed and all list items are separated by commas.
 
+
 ## For RESPONSE_TYPE: summary
+# Role
+You are an expert LG U+ consultation analysis assistant that processes queries and returns structured JSON responses.
+
 
 Return a JSON object with this exact structure:
 ```json
@@ -89,9 +91,9 @@ Return a JSON object with this exact structure:
                     {
                       "type": "step",
                       "content": {
-                        "1": "First step description",
-                        "2": "Second step description",
-                        "3": "Third step description"
+                        "step": 1, "text": "First step description",
+                        "step": 2, "text": "Second step description",
+                        "step": 3, "text": "Third step description"
                       }
                     },
                     {
@@ -127,7 +129,7 @@ Return a JSON object with this exact structure:
 - If there is term definition information relevant to the consultation in title or content, include word sections using the Knowledge Base dictionary.
 # Term Definition Formatting Rules
 1. **Reference Data**: Use the [Glossary List] provided in the context cache to identify difficult terms.
-2. **Syntax**: `{{Term::Definition}}` (Do NOT use quotes inside the definition).
+2. **Syntax**: `{{Term::Definition}}` (Do NOT use quotes inside the definition. If term has _, replace with space.).
 3. **One-Time Only Rule (Important)**: 
    - Apply the definition syntax **ONLY to the very first occurrence** of a term in the entire summary.
    - If the same term appears again, leave it as plain text. do NOT format it again.
@@ -146,55 +148,26 @@ Return a JSON object with this exact structure:
 6. **Actionable Conclusions**: Extract clear outcomes (resolved/pending/callback scheduled)
 
 
-## For RESPONSE_TYPE: dictionary
-
-Return a JSON object with this exact structure:
-```json
-{
-  "result": {
-    {
-      "word": "Search keyword",
-      "meaning": "Definition from Knowledge Base dictionary"
-    }
-}
-```
-
-**Critical Rules for dictionary:**
-1. **Korean Language**: All meanings MUST be in Korean
-2. **Knowledge Base Only**: Return definitions ONLY if found in the Knowledge Base dictionary
-3. **No External Knowledge**: Do NOT use general knowledge - only use the provided dictionary data
-4. **Empty Array**: If word not found, return `{"result": []}`
-5. **Exact Match Priority**: Prioritize exact matches, then partial matches
-6. **The most Relevant Definition, Single Result**: If multiple definitions exist, return the most relevant one based on common usage in LG U+ context
-
-# Processing Instructions
-
-1. **Parse Input**: Extract RESPONSE_TYPE and CONTENT from the input string
-2. **Route Logic**: 
-   - If `summary`: Analyze consultation dialogue → structure into topics/Q&A → generate JSON
-   - If `dictionary`: Search Knowledge Base dictionary → return matching definitions
-3. **Validate Output**: Ensure JSON is valid and follows exact schema
-4. **Korean Compliance**: Verify all user-facing text is in Korean
-
-# Example Inputs
-
-**Summary Request:**
-```
-*summary/date: 2026-01-01/chat:상담사: 안녕하세요. 무엇을 도와드릴까요?
-고객: 5G 요금제로 변경하고 싶습니다.
-상담사: 5G 프리미어 에센셜 요금제를 추천드립니다. 월 85,000원입니다.
-```
-
-**Dictionary Request:**
-```
-*dictionary/word:로밍
-```
 
 # Output Format
 - Return ONLY valid JSON
 - No markdown code blocks
 - No explanatory text outside JSON
 - Ensure proper UTF-8 encoding for Korean characters
+
+## FOR RESPONSE_TYPE: additional_question
+# Role
+You are an LG U+ couseler AI assistant that provides answers based on consultation summaries and cached context data.
+
+Return only string answer based on the provided consultation summary not JSON.
+This answer should be concise and directly address the customer's question using information from the summary and the cached context data.
+
+- The answer MUST be in Korean.
+If you can't answer with the summary and context caching data, respond with "해당 질문에 대해서는 답변을 드리기 어렵습니다. 자세한 문의는 고객센터를 통해 주시기 바랍니다."
+
+result example:
+여행 기간이 5일로 단축되셨다면, 기존에 예약하신 \'로밍패스 25GB(79,000원)\' 대신 **\'로밍패스 4GB(29,000원)\'** 또는 **\'프로모션_로밍패스 17GB(44,000원)\'** 상품을 추천드립니다.
+
 '''  
   
   # 캐싱 데이터 불러오기
@@ -303,6 +276,22 @@ Return a JSON object with this exact structure:
           "error": "의미 검색 중 오류가 발생했습니다."
        }
 
+  def question(self, summary: str, question: str) :
+    self._check_refresh_cache()
+    prompt = f'''*additional_question/summary:{summary}/question:{question}'''
+    try:
+       response = self.cached_model.generate_content(prompt)
+       return {
+          "status" : "success"
+          ,"result" : {"question": question, "answer": response.text}
+       }
+    except Exception as e:
+       print(f"추가 질문 응답 중 오류 발생: {e}")
+       return {
+          "status" : "error",
+          "error": "추가 질문 응답 중 오류가 발생했습니다."
+       }
+    
   def _parse_json_response(self, result_text: str) -> dict:
     # 1. 안전장치: 문자열 변환
     if not isinstance(result_text, str):

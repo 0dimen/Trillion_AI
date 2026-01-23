@@ -287,3 +287,17 @@ class CounselData(BaseModel):
         }
 
 SummaryResponse = BaseResponse[CounselData]
+
+class AdditionalAnswerData(BaseModel):
+    """추가 질문 답변 데이터"""
+    question: str = Field(..., description="고객의 추가 질문 내용")
+    answer: str = Field(..., description="추가 질문에 대한 답변")
+    class Config:
+        json_schema_extra = {
+            "example": {
+                "question": "여행 기간이 5일로 단축되었는데, 어떤 로밍 상품을 추천하시나요?",
+                "answer": "여행 기간이 5일로 단축되셨다면, 기존에 예약하신 '로밍패스 25GB(79,000원)' 대신 '로밍패스 4GB(29,000원)' 또는 '프로모션_로밍패스 17GB(44,000원)' 상품을 추천드립니다."
+            }
+        }
+
+QuestionResponse = BaseResponse[AdditionalAnswerData]
