@@ -1,4 +1,5 @@
 # models/summary.py
+from enum import Enum
 from typing import List, Any
 from pydantic import BaseModel, Field
 from .base import BaseResponse
@@ -102,6 +103,13 @@ class Question(BaseModel):
             }
         }
 
+class CounselCategory(str, Enum):
+    """상담 카테고리"""
+    PLAN = "요금제"
+    ROAMING = "로밍"
+    BILLING = "요금 및 납부"
+    SERVICE = "서비스"
+
 class Topic(BaseModel):
     """토픽"""
     topic_title: str = Field(..., description="토픽 제목")
@@ -161,6 +169,7 @@ class Topic(BaseModel):
 class Summary(BaseModel):
     """요약 정보"""
     counsel_title: str = Field(..., description="상담 한 줄 요약")
+    category : str = Field(..., description="상담 카테고리")
     topics: List[Topic] = Field(default_factory=list, description="토픽 리스트")
     conclusions: List[str] = Field(default_factory=list, description="상담 결론들")
     
@@ -168,6 +177,7 @@ class Summary(BaseModel):
         json_schema_extra = {
             "example": {
                 "counsel_title": "5G 요금제 변경 및 해지 위약금 문의",
+                "category":"요금제",
                 "topics": [
                     {
                         "topic_title": "5G 요금제 변경",
@@ -287,17 +297,3 @@ class CounselData(BaseModel):
         }
 
 SummaryResponse = BaseResponse[CounselData]
-
-class AdditionalAnswerData(BaseModel):
-    """추가 질문 답변 데이터"""
-    question: str = Field(..., description="고객의 추가 질문 내용")
-    answer: str = Field(..., description="추가 질문에 대한 답변")
-    class Config:
-        json_schema_extra = {
-            "example": {
-                "question": "여행 기간이 5일로 단축되었는데, 어떤 로밍 상품을 추천하시나요?",
-                "answer": "여행 기간이 5일로 단축되셨다면, 기존에 예약하신 '로밍패스 25GB(79,000원)' 대신 '로밍패스 4GB(29,000원)' 또는 '프로모션_로밍패스 17GB(44,000원)' 상품을 추천드립니다."
-            }
-        }
-
-QuestionResponse = BaseResponse[AdditionalAnswerData]

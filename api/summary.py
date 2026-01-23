@@ -1,6 +1,5 @@
 import json
 from fastapi import APIRouter
-from models.summary import AdditionalAnswerData
 from pydantic import BaseModel, Field, field_validator
 from models import CounselData, ErrorData
 from models.base import BaseResponse
@@ -74,45 +73,12 @@ class AdditionalQuestionData(BaseModel):
 
 @router.post("/question")
 def question(question_data: AdditionalQuestionData):
+  print(f"요청 받은 추가 질문 데이터: {question_data}")
   try:
-    response = gemini_service.question(question_data.summary, question_data.question)
-    print(response)
-    print("요청 받은 추가 질문 데이터")
-
-    if response.get("status") == "success":
-      result = response.get("result")
+    # response = gemini_service.question(question_data.summary, question_data.question)
+    # print(response)
+    return "Hello"
       
-      if result:
-        return BaseResponse[AdditionalAnswerData](
-          statusCode=200,
-          message="추가 질문 답변 생성 완료",
-          data=AdditionalAnswerData(**result)
-        )
-      else:
-        return BaseResponse[None](
-            statusCode=404,
-            message="추가 질문 답변 결과 없음",
-            data=None
-          )
-
-    else:
-        print(f"Gemini 에러: {response.get('error')}")
-        return BaseResponse[ErrorData](
-            statusCode=500,
-            message="추가 질문 답변 생성 실패",
-            data=ErrorData(
-                error=response.get("error", "알 수 없는 오류"),
-                raw_response=response.get("raw_response")
-            )
-        )
-
   except Exception as e:
     print(f"서버 에러: {type(e).__name__}: {e}")
-    return BaseResponse[ErrorData](
-        statusCode=500,
-        message="서버 오류",
-        data=ErrorData(
-            error=f"{type(e).__name__}: {str(e)}",
-            raw_response=None
-        )
-    )
+    return ""

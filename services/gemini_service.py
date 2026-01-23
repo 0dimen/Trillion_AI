@@ -74,6 +74,7 @@ Return a JSON object with this exact structure:
   "result": {
     "summary": {
       "counsel_title": "One-line consultation summary",
+      "category" : "Consultation only one category (요금제, 로밍, 요금 및 납부, 서비스)",
       "topics": [
         {
           "topic_title": "Topic summary",
@@ -281,16 +282,11 @@ result example:
     prompt = f'''*additional_question/summary:{summary}/question:{question}'''
     try:
        response = self.cached_model.generate_content(prompt)
-       return {
-          "status" : "success"
-          ,"result" : {"question": question, "answer": response.text}
-       }
+       print(response.text)
+       return response.text
+       
     except Exception as e:
-       print(f"추가 질문 응답 중 오류 발생: {e}")
-       return {
-          "status" : "error",
-          "error": "추가 질문 응답 중 오류가 발생했습니다."
-       }
+       return ""
     
   def _parse_json_response(self, result_text: str) -> dict:
     # 1. 안전장치: 문자열 변환
