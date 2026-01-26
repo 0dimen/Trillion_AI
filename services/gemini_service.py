@@ -124,7 +124,13 @@ Return a JSON object with this exact structure:
 
 **Content Type Guidelines:**
 - `mark-up-text`: Use for general explanations, descriptions, and markdown tables
-- `step`: Use for sequential instructions or ordered processes
+- `step`: Use for sequential instructions or ordered processes.
+  "type": "step",
+  "content": {
+    "step": 1, "text": "First step description",
+    "step": 2, "text": "Second step description",
+    "step": 3, "text": "Third step description"
+  }
 - `cards`: Use for items that benefit from card-style visual presentation (plans, products, features)
 
 - If there is term definition information relevant to the consultation in title or content, include word sections using the Knowledge Base dictionary.
@@ -191,7 +197,7 @@ result example:
     print("캐시 초기화 중...")
     if self.cached_model:
         try : 
-          self.cached_model.delete()
+          self.delete()
         except Exception as e:
           print(f"캐시 삭제 중 오류 발생: {e}")
           self._initialized = False
