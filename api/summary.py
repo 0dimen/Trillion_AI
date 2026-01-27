@@ -75,9 +75,8 @@ class AdditionalQuestionData(BaseModel):
 def question(question_data: AdditionalQuestionData):
   print(f"요청 받은 추가 질문 데이터: {question_data}")
   try:
-    # response = gemini_service.question(question_data.summary, question_data.question)
-    # print(response)
-    return "Hello"
+    response = gemini_service.question(question_data.summary, question_data.question)
+    return response
       
   except Exception as e:
     print(f"서버 에러: {type(e).__name__}: {e}")
