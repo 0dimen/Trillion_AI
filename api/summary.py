@@ -16,12 +16,9 @@ class ChatData(BaseModel):
 @router.post("")
 def summarize_chat(chat_data: ChatData):
   
-  print(f"요청 받은 상담 데이터: {chat_data}")
   try:
     prompt = f'''*summary/date:{chat_data.date}/chat:{chat_data.chat}'''
     response = gemini_service.summarize(prompt)
-    print(response)
-    print("요청 받은 데이터")
 
     if response.get("status") == "success":
       result = response.get("result")
@@ -73,7 +70,7 @@ class AdditionalQuestionData(BaseModel):
 
 @router.post("/question")
 def question(question_data: AdditionalQuestionData):
-  print(f"요청 받은 추가 질문 데이터: {question_data}")
+  
   try:
     response = gemini_service.question(question_data.summary, question_data.question)
     return response
