@@ -8,7 +8,6 @@ router = APIRouter()
 @router.get("/{word}")
 def find_word(word: str):
     response = gemini_service.find_meaning(word)
-    print(response)
     if response["status"] == "success":
         result = response.get("result")
         if result != []:

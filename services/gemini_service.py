@@ -91,11 +91,11 @@ Return a JSON object with this exact structure:
                     },
                     {
                       "type": "step",
-                      "content": {
-                        "step": 1, "text": "First step description",
-                        "step": 2, "text": "Second step description",
-                        "step": 3, "text": "Third step description"
-                      }
+                      "content": [
+                        {"step": 1, "text": "First step description"},
+                        {"step": 2, "text": "Second step description"},
+                        {"step": 3, "text": "Third step description"}
+                      ]
                     },
                     {
                       "type": "cards",
@@ -126,11 +126,11 @@ Return a JSON object with this exact structure:
 - `mark-up-text`: Use for general explanations, descriptions, and markdown tables
 - `step`: Use for sequential instructions or ordered processes.
   "type": "step",
-  "content": {
-    "step": 1, "text": "First step description",
-    "step": 2, "text": "Second step description",
-    "step": 3, "text": "Third step description"
-  }
+  "content": [
+    {"step": 1, "text": "First step description"},
+    {"step": 2, "text": "Second step description"},
+    {"step": 3, "text": "Third step description"}
+  ]
 - `cards`: Use for items that benefit from card-style visual presentation (plans, products, features)
 
 - If there is term definition information relevant to the consultation in title or content, include word sections using the Knowledge Base dictionary.
@@ -267,7 +267,6 @@ result example:
        
        # 1. AI 응답 받기 (여기서 response는 객체)
        response = self.cached_model.generate_content(prompt)
-       print(f"의미 검색 응답: {response.text}")
        
        
        # 3. 리턴하기
@@ -288,7 +287,6 @@ result example:
     prompt = f'''*additional_question/summary:{summary}/question:{question}'''
     try:
        response = self.cached_model.generate_content(prompt)
-       print(response.text)
        return response.text
        
     except Exception as e:
@@ -317,8 +315,6 @@ result example:
         return result_json
     except json.JSONDecodeError as e:
         print(f"JSON 파싱 실패: {e}")
-        # 디버깅용: 파싱하려던 텍스트 일부 출력
-        print(f"파싱 시도 텍스트(일부): {json_str[:200]}...") 
         raise e
     
 gemini_service = GeminiService()
