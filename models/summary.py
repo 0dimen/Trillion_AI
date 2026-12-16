@@ -1,8 +1,14 @@
 # models/summary.py
 from enum import Enum
 from typing import List, Any
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, model_validator
 from .base import BaseResponse
+
+class StepItem(BaseModel):
+    """순서가 있는 안내의 한 단계"""
+    step: int = Field(..., description="단계 번호")
+    text: str = Field(..., description="단계 설명")
+
 
 class Content(BaseModel):
     """답변 컨텐츠"""
@@ -12,6 +18,24 @@ class Content(BaseModel):
         examples=["mark-up-text", "step", "cards"]
     )
     content: Any = Field(..., description="실제 컨텐츠 (타입에 따라 다름)")
+
+    @model_validator(mode="after")
+    def normalize_steps(self):
+        """단계 안내를 화면이 사용하는 [{step, text}] 목록으로 맞춘다."""
+        if self.type != "step":
+            return self
+
+        steps = self.content
+        if isinstance(steps, dict):
+            if "step" in steps:
+                steps = [steps]
+            else:  # {"1": "설명", "2": "설명"} 형식
+                steps = [{"step": key, "text": text} for key, text in steps.items()]
+        if not isinstance(steps, list):
+            raise ValueError("단계 안내는 목록이어야 합니다.")
+
+        self.content = [StepItem.model_validate(step).model_dump() for step in steps]
+        return self
     
     class Config:
         json_schema_extra = {
@@ -22,12 +46,12 @@ class Content(BaseModel):
                 },
                 {
                     "type": "step",
-                    "content": {
-                        "1": "고객센터(114) 연결",
-                        "2": "본인 인증 진행",
-                        "3": "요금제 변경 신청",
-                        "4": "변경 완료 문자 수신"
-                    }
+                    "content": [
+                        {"step": 1, "text": "고객센터(114) 연결"},
+                        {"step": 2, "text": "본인 인증 진행"},
+                        {"step": 3, "text": "요금제 변경 신청"},
+                        {"step": 4, "text": "변경 완료 문자 수신"}
+                    ]
                 },
                 {
                     "type": "cards",
@@ -61,11 +85,11 @@ class Answer(BaseModel):
                     },
                     {
                         "type": "step",
-                        "content": {
-                            "1": "고객센터(114) 연결",
-                            "2": "본인 인증 진행",
-                            "3": "요금제 변경 신청"
-                        }
+                        "content": [
+                            {"step": 1, "text": "고객센터(114) 연결"},
+                            {"step": 2, "text": "본인 인증 진행"},
+                            {"step": 3, "text": "요금제 변경 신청"}
+                        ]
                     },
                     {
                         "type": "cards",
@@ -151,12 +175,12 @@ class Topic(BaseModel):
                                 "contents": [
                                     {
                                         "type": "step",
-                                        "content": {
-                                            "1": "고객센터(114) 연결",
-                                            "2": "본인 인증 진행",
-                                            "3": "요금제 변경 신청",
-                                            "4": "변경 완료 문자 수신"
-                                        }
+                                        "content": [
+                                            {"step": 1, "text": "고객센터(114) 연결"},
+                                            {"step": 2, "text": "본인 인증 진행"},
+                                            {"step": 3, "text": "요금제 변경 신청"},
+                                            {"step": 4, "text": "변경 완료 문자 수신"}
+                                        ]
                                     }
                                 ]
                             }
@@ -217,12 +241,12 @@ class Summary(BaseModel):
                                         "contents": [
                                             {
                                                 "type": "step",
-                                                "content": {
-                                                    "1": "LG U+ 홈페이지 또는 앱 접속",
-                                                    "2": "로그인 후 요금제 변경 메뉴 선택",
-                                                    "3": "원하는 요금제 선택",
-                                                    "4": "변경 신청 완료"
-                                                }
+                                                "content": [
+                                                    {"step": 1, "text": "LG U+ 홈페이지 또는 앱 접속"},
+                                                    {"step": 2, "text": "로그인 후 요금제 변경 메뉴 선택"},
+                                                    {"step": 3, "text": "원하는 요금제 선택"},
+                                                    {"step": 4, "text": "변경 신청 완료"}
+                                                ]
                                             },
                                             {
                                                 "type": "mark-up-text",

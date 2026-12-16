@@ -1,1 +1,0 @@
-date: str = Field(..., description="상담 날짜")

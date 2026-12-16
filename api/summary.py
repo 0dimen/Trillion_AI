@@ -47,12 +47,12 @@ def summarize_chat(chat_data: ChatData):
             )
         )
   except Exception as e:
-    print(f"서버 에러: {type(e).__name__}: {e}")
+    print(f"서버 에러: {type(e).__name__}")
     return BaseResponse[ErrorData](
         statusCode=500,
         message="서버 오류",
         data=ErrorData(
-            error=f"{type(e).__name__}: {str(e)}",
+            error=type(e).__name__,
             raw_response=None
         )
     )
@@ -76,5 +76,5 @@ def question(question_data: AdditionalQuestionData):
     return response
       
   except Exception as e:
-    print(f"서버 에러: {type(e).__name__}: {e}")
+    print(f"서버 에러: {type(e).__name__}")
     return ""

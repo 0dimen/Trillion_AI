@@ -27,18 +27,17 @@ app.add_middleware(
 app.include_router(summary_router, prefix="/api/summary", tags=["Summary"])
 app.include_router(dict_router, prefix="/api/dictionary", tags=["Dictionary"])
 
+@app.exception_handler(RequestValidationError)
+async def validation_exception_handler(request: Request, exc: RequestValidationError):
+    # 상담 원문이 기록이나 응답에 남지 않도록 입력값은 제외한다.
+    errors = [
+        {"loc": error["loc"], "msg": error["msg"], "type": error["type"]}
+        for error in exc.errors()
+    ]
+    print(f"요청 검증 실패: {request.url.path} {[(e['loc'], e['type']) for e in errors]}")
+    return JSONResponse(status_code=422, content={"detail": errors})
+
+
 if __name__ == "__main__":
     import uvicorn
     uvicorn.run(app, host="0.0.0.0", port=8000, reload=True)
-@app.exception_handler(RequestValidationError)
-async def validation_exception_handler(request: Request, exc: RequestValidationError):
-    # 1. 어떤 필드가 문제인지 출력
-    print(f"❌ 검증 에러 발생: {exc.errors()}")
-    # 2. 서버가 실제로 받은 바디 내용 출력
-    body = await request.body()
-    print(f"📩 실제 받은 데이터: {body.decode()}")
-    
-    return JSONResponse(
-        status_code=422,
-        content={"detail": exc.errors(), "body": body.decode()},
-    )
